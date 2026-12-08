@@ -1,0 +1,17 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<script src="sdpi-components.js"></script>
+</head>
+<body>
+	<sdpi-item label="Provider">
+		<sdpi-select setting="provider" default="copilot">
+			<option value="copilot">GitHub Copilot</option>
+			<option value="claude">Claude</option>
+			<option value="codex">ChatGPT / Codex</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Refresh (min)"><sdpi-range setting="interval" min="1" max="60" step="1" default="5" showlabels></sdpi-range></sdpi-item>
+</body>
+</html>

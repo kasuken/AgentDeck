@@ -1,0 +1,21 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<script src="sdpi-components.js"></script>
+</head>
+<body>
+	<sdpi-item label="App">
+		<sdpi-select setting="app" default="github-copilot">
+			<option value="github-copilot">GitHub Copilot app</option>
+			<option value="claude">Claude</option>
+			<option value="vscode">VS Code</option>
+			<option value="vscode-insiders">VS Code Insiders</option>
+			<option value="terminal">Windows Terminal</option>
+			<option value="custom">Custom command</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Label"><sdpi-textfield setting="label" placeholder="Custom key label"></sdpi-textfield></sdpi-item>
+	<sdpi-item label="Command"><sdpi-textfield setting="command" placeholder="e.g. notepad.exe"></sdpi-textfield></sdpi-item>
+</body>
+</html>

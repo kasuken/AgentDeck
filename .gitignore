@@ -1,0 +1,5 @@
+node_modules/
+dist/
+com.kasuken.agentdeck.sdPlugin/bin/
+com.kasuken.agentdeck.sdPlugin/logs/
+*.streamDeckPlugin

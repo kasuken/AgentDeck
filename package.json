@@ -1,0 +1,28 @@
+{
+  "name": "agentdeck",
+  "version": "1.0.0",
+  "description": "AgentDeck: an AI engineer cockpit for the Elgato Stream Deck",
+  "main": "src/plugin.js",
+  "scripts": {
+    "build": "node scripts/build.mjs",
+    "validate": "streamdeck validate com.kasuken.agentdeck.sdPlugin",
+    "link": "streamdeck link com.kasuken.agentdeck.sdPlugin",
+    "restart": "streamdeck restart com.kasuken.agentdeck",
+    "pack": "streamdeck pack com.kasuken.agentdeck.sdPlugin --output dist --force",
+    "smoke": "node scripts/smoke.mjs",
+    "profile": "node scripts/install-profile.mjs"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "@elgato/streamdeck": "^3.0.7"
+  },
+  "devDependencies": {
+    "@elgato/cli": "^1.10.6",
+    "@types/node": "^26.6.11",
+    "esbuild": "^0.28.2",
+    "typescript": "^7.0.2"
+  },
+  "type": "module"
+}

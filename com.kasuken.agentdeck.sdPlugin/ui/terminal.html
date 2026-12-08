@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<script src="sdpi-components.js"></script>
+</head>
+<body>
+	<sdpi-item label="Folder"><sdpi-textfield setting="folder" placeholder="C:\_GITHUB_\MyRepo"></sdpi-textfield></sdpi-item>
+	<sdpi-item label="Run on start">
+		<sdpi-select setting="startup" default="">
+			<option value="">Nothing (shell only)</option>
+			<option value="copilot">copilot (Copilot CLI)</option>
+			<option value="claude">claude (Claude Code)</option>
+			<option value="git status">git status</option>
+			<option value="dotnet watch">dotnet watch</option>
+		</sdpi-select>
+	</sdpi-item>
+</body>
+</html>

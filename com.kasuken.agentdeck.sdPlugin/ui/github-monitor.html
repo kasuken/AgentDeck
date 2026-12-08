@@ -1,0 +1,19 @@
+<!doctype html>
+<html>
+<head>
+	<meta charset="utf-8" />
+	<script src="sdpi-components.js"></script>
+</head>
+<body>
+	<sdpi-item label="Watch">
+		<sdpi-select setting="kind" default="review">
+			<option value="review">PRs awaiting my review</option>
+			<option value="mine">My open PRs</option>
+			<option value="failing">My PRs with failing CI</option>
+			<option value="assigned">Issues assigned to me</option>
+			<option value="notifications">Unread notifications</option>
+		</sdpi-select>
+	</sdpi-item>
+	<sdpi-item label="Refresh (min)"><sdpi-range setting="interval" min="1" max="60" step="1" default="5" showlabels></sdpi-range></sdpi-item>
+</body>
+</html>
