@@ -1,5 +1,5 @@
 // Quota sources ported from kasuken/vscode-aiquota: reuse the CLI logins already on this machine.
-import { readFile } from "node:fs/promises";
+import { readFile, rename, writeFile } from "node:fs/promises";
 import { homedir } from "node:os";
 import { join } from "node:path";
 import { gh } from "./system.js";
@@ -67,12 +67,59 @@ async function copilot() {
 	return windows.filter(Boolean);
 }
 
+// Same OAuth client Claude Code uses; refresh tokens rotate, so the new pair is written back for Claude Code to keep using.
+const CLAUDE_TOKEN_URL = "https://platform.claude.com/v1/oauth/token";
+const CLAUDE_CLIENT_ID = "9d1c250a-e61b-44d9-88ed-5944d1962f5e";
+let claudeRefresh;
+
+async function refreshClaude(file, oauth) {
+	if (!oauth.refreshToken) throw new QuotaError("Login expired", "auth");
+	const body = { grant_type: "refresh_token", refresh_token: oauth.refreshToken, client_id: CLAUDE_CLIENT_ID };
+	if (Array.isArray(oauth.scopes) && oauth.scopes.length) body.scope = oauth.scopes.join(" ");
+	const response = await fetch(CLAUDE_TOKEN_URL, {
+		method: "POST",
+		redirect: "error",
+		signal: AbortSignal.timeout(15000),
+		headers: { "Content-Type": "application/json", Accept: "application/json", "User-Agent": "AgentDeck-StreamDeck" },
+		body: JSON.stringify(body),
+	});
+	if (response.status === 400 || response.status === 401) throw new QuotaError("Login expired", "auth");
+	if (!response.ok) throw new QuotaError(`Refresh HTTP ${response.status}`);
+	const data = await response.json();
+	if (!data.access_token || !Number.isFinite(data.expires_in)) throw new QuotaError("Refresh failed");
+
+	const current = await readJson(file);
+	if (current.claudeAiOauth?.refreshToken !== oauth.refreshToken) return current.claudeAiOauth; // Claude Code refreshed meanwhile
+	const next = {
+		...current.claudeAiOauth,
+		accessToken: data.access_token,
+		refreshToken: data.refresh_token || oauth.refreshToken,
+		expiresAt: Date.now() + data.expires_in * 1000,
+		...(Number.isFinite(data.refresh_token_expires_in) && { refreshTokenExpiresAt: Date.now() + data.refresh_token_expires_in * 1000 }),
+		...(typeof data.scope === "string" && data.scope && { scopes: data.scope.split(" ") }),
+	};
+	const temp = `${file}.agentdeck.tmp`;
+	await writeFile(temp, JSON.stringify({ ...current, claudeAiOauth: next }), { encoding: "utf8", mode: 0o600 });
+	await rename(temp, file);
+	return next;
+}
+
 async function claude() {
 	const dir = process.env.CLAUDE_CONFIG_DIR || join(homedir(), ".claude");
-	const oauth = (await readJson(join(dir, ".credentials.json"))).claudeAiOauth;
+	const file = join(dir, ".credentials.json");
+	let oauth = (await readJson(file)).claudeAiOauth;
 	if (!oauth?.accessToken) throw new QuotaError("Not signed in", "auth");
-	if (oauth.expiresAt && oauth.expiresAt <= Date.now()) throw new QuotaError("Login expired", "auth");
-	const data = await request("https://api.anthropic.com/api/oauth/usage", oauth.accessToken, { "anthropic-beta": "oauth-2025-04-20" });
+	const refresh = () => (claudeRefresh ??= refreshClaude(file, oauth).finally(() => (claudeRefresh = undefined)));
+	if (oauth.expiresAt && oauth.expiresAt <= Date.now() + 60_000) oauth = await refresh();
+	const usage = (token) => request("https://api.anthropic.com/api/oauth/usage", token, { "anthropic-beta": "oauth-2025-04-20" });
+	let data;
+	try {
+		data = await usage(oauth.accessToken);
+	} catch (error) {
+		if (error.state !== "auth") throw error;
+		oauth = await refresh();
+		data = await usage(oauth.accessToken);
+	}
 	return [window("5h", data.five_hour?.utilization, data.five_hour?.resets_at), window("7d", data.seven_day?.utilization, data.seven_day?.resets_at)].filter(Boolean);
 }
 

@@ -75,6 +75,7 @@ Know which agent you can use next before you hit the limit. Each key shows the *
 - **Green** above 50%, **amber** above 20%, **red** below.
 - **Press** to cycle between windows (for example 5h → 7d) and refresh immediately.
 - **Network hiccups** keep the last known value; only sign-in problems replace it with `login`.
+- **Claude stays signed in** even if you mostly use the Claude desktop app: an expired Claude Code token is refreshed automatically, and the new token is written back so `claude` keeps working.
 - `CLAUDE_CONFIG_DIR` and `CODEX_HOME` are respected.
 
 The quota logic is ported from [AI Quota for VS Code](https://github.com/kasuken/vscode-aiquota). Credentials are read locally and sent only to their own provider over HTTPS; requests to any other host are refused.
@@ -157,7 +158,7 @@ Built on the official [`@elgato/streamdeck`](https://github.com/elgatosf/streamd
 | Key shows | Fix |
 | --- | --- |
 | `!` and `gh auth?` | Run `gh auth status`, then `gh auth login` if needed. |
-| `login` on a quota key | Open that provider's CLI (`claude` or `codex`) once to refresh its sign-in. |
+| `login` on a quota key | The sign-in is missing, expired or revoked. Run `claude` or `codex` once and sign in again. |
 | A launch key flashes an alert | Check the app is installed and the folder exists. Details are in the plugin log. |
 
 Plugin logs: `%APPDATA%\Elgato\StreamDeck\Plugins\com.kasuken.agentdeck.sdPlugin\logs`.
