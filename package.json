@@ -10,11 +10,12 @@
     "restart": "streamdeck restart com.kasuken.agentdeck",
     "pack": "streamdeck pack com.kasuken.agentdeck.sdPlugin --output dist --force",
     "smoke": "node scripts/smoke.mjs",
-    "profile": "node scripts/install-profile.mjs"
+    "profile": "node scripts/install-profile.mjs",
+    "screenshots": "node scripts/screenshots.mjs"
   },
   "keywords": [],
   "author": "",
-  "license": "ISC",
+  "license": "MIT",
   "dependencies": {
     "@elgato/streamdeck": "^3.0.7"
   },
@@ -24,5 +25,10 @@
     "esbuild": "^0.28.2",
     "typescript": "^7.0.2"
   },
-  "type": "module"
+  "type": "module",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/kasuken/AgentDeck.git"
+  },
+  "private": true
 }

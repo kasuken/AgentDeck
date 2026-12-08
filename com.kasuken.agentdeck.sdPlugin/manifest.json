@@ -30,8 +30,15 @@
 			"Tooltip": "Launch GitHub Copilot, Claude, VS Code, Terminal or a custom command.",
 			"Icon": "imgs/launch",
 			"PropertyInspectorPath": "ui/launch-app.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/launch-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/launch-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.open-project",
@@ -39,8 +46,15 @@
 			"Tooltip": "Open a repository folder in VS Code.",
 			"Icon": "imgs/project",
 			"PropertyInspectorPath": "ui/open-project.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/project-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/project-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.terminal",
@@ -48,8 +62,15 @@
 			"Tooltip": "Open Windows Terminal in a repository, optionally running copilot or claude.",
 			"Icon": "imgs/terminal",
 			"PropertyInspectorPath": "ui/terminal.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/terminal-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/terminal-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.dashboard",
@@ -57,8 +78,15 @@
 			"Tooltip": "Open a dashboard URL in your browser.",
 			"Icon": "imgs/dashboard",
 			"PropertyInspectorPath": "ui/dashboard.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/dashboard-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/dashboard-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.kickoff",
@@ -66,8 +94,15 @@
 			"Tooltip": "One press to start the day: Copilot, VS Code, terminal and your review queue.",
 			"Icon": "imgs/kickoff",
 			"PropertyInspectorPath": "ui/kickoff.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/kickoff-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/kickoff-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.github-monitor",
@@ -75,8 +110,15 @@
 			"Tooltip": "Live count of review requests, open PRs, failing CI, assigned issues or notifications. Press to open.",
 			"Icon": "imgs/monitor",
 			"PropertyInspectorPath": "ui/github-monitor.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/monitor-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/monitor-key",
+					"ShowTitle": false
+				}
+			]
 		},
 		{
 			"UUID": "com.kasuken.agentdeck.ai-quota",
@@ -84,8 +126,15 @@
 			"Tooltip": "Remaining GitHub Copilot, Claude or Codex quota and reset time. Press to cycle windows and refresh.",
 			"Icon": "imgs/quota",
 			"PropertyInspectorPath": "ui/ai-quota.html",
-			"Controllers": ["Keypad"],
-			"States": [{ "Image": "imgs/quota-key", "ShowTitle": false }]
+			"Controllers": [
+				"Keypad"
+			],
+			"States": [
+				{
+					"Image": "imgs/quota-key",
+					"ShowTitle": false
+				}
+			]
 		}
 	]
 }
