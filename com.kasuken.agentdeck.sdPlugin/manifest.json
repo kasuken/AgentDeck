@@ -8,7 +8,7 @@
 	"Category": "AgentDeck",
 	"CategoryIcon": "imgs/category",
 	"Icon": "imgs/plugin",
-	"URL": "https://github.com/kasuken",
+	"URL": "https://github.com/kasuken/AgentDeck",
 	"SDKVersion": 2,
 	"CodePath": "bin/plugin.js",
 	"Nodejs": {
